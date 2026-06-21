@@ -1,0 +1,30 @@
+<?php
+session_start();
+if(!isset($_SESSION['student'])){ header("Location: login.php"); exit; }
+$conn=new mysqli("localhost","root","","School");
+$student=$_SESSION['student'];
+$msg='';
+if($_SERVER['REQUEST_METHOD']==='POST'){
+    $amount=$_POST['amount'];
+    $stmt=$conn->prepare("INSERT INTO Payments(student_id,student_name,schoolname,schoolid,amount) VALUES(?,?,?,?,?)");
+    $stmt->bind_param("isssd",$student['id'],$student['fullname'],$student['schoolname'],$student['schoolid'],$amount);
+    $stmt->execute();
+    $lastId=$conn->insert_id;
+    header("Location: receipt.php?id=$lastId");
+    exit;
+}
+?>
+<!DOCTYPE html>
+<html>
+<head><title>Make Payment</title></head>
+<body>
+<h2>Payment Page</h2>
+<form method="POST">
+    Student: <b><?= $student['fullname']?></b><br>
+    School: <b><?= $student['schoolname']?></b><br>
+    School ID: <b><?= $student['schoolid']?></b><br>
+    Amount: <input type="number" name="amount" required><br>
+    <button type="submit">Pay Now</button>
+</form>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<?php
+$conn=new mysqli("localhost","root","","School");
+$id=intval($_GET['id']);
+$res=$conn->query("SELECT * FROM Payments WHERE id=$id");
+$pay=$res->fetch_assoc();
+?>
+<!DOCTYPE html>
+<html>
+<head><title>Receipt</title></head>
+<body>
+<h2>🎓 School Payment Receipt</h2>
+<p>Receipt #: <?= $pay['id'] ?></p>
+<p>Student: <?= $pay['student_name'] ?></p>
+<p>School: <?= $pay['schoolname'] ?></p>
+<p>School ID: <?= $pay['schoolid'] ?></p>
+<p>Amount Paid: <?= $pay['amount'] ?> Birr</p>
+<p>Date: <?= $pay['pay_date'] ?></p>
+
+<button onclick="window.print()">🖨 Print</button>
+<a href="payment.php">⬅ Back</a>
+</body>
+</html>
